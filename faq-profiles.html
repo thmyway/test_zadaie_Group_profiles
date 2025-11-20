@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Группировка профилей — Помощь</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        :root {
+            --yandex-yellow: #ffd633;
+            --yandex-black: #212121;
+            --yandex-blue: #0054b9;
+            --yandex-gray: #f5f5f5;
+            --yandex-border: #e3e3e3;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background: var(--yandex-gray);
+            color: var(--yandex-black);
+        }
+
+        /* Шапка */
+
+        .header {
+            background: #ffffff;
+            border-bottom: 1px solid var(--yandex-border);
+        }
+
+        .header-inner {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: baseline;
+            gap: 4px;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .logo-main {
+            color: var(--yandex-black);
+        }
+
+        .logo-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--yandex-yellow);
+        }
+
+        .logo-sub {
+            font-size: 14px;
+            color: #777;
+        }
+
+        /* Хлебные крошки */
+
+        .breadcrumbs {
+            font-size: 13px;
+            color: #777;
+        }
+
+        .breadcrumbs a {
+            color: var(--yandex-blue);
+            text-decoration: none;
+        }
+
+        .breadcrumbs a:hover {
+            text-decoration: underline;
+        }
+
+        /* Основной контейнер */
+
+        .page {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 24px 16px 40px;
+        }
+
+        .page-title {
+            font-size: 26px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .page-subtitle {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 24px;
+        }
+
+        /* Лэйаут: контент + сайдбар */
+
+        .layout {
+            display: grid;
+            grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+            gap: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Карточка FAQ */
+
+        .card {
+            background: #ffffff;
+            border-radius: 12px;
+            border: 1px solid var(--yandex-border);
+            padding: 20px 20px 16px;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .card-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--yandex-yellow);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .card-description {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 12px;
+        }
+
+        /* FAQ элементы */
+
+        .faq-list {
+            margin: 8px 0 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .faq-item {
+            border-top: 1px solid var(--yandex-border);
+        }
+
+        .faq-item:first-child {
+            border-top: none;
+        }
+
+        details {
+            padding: 10px 0;
+        }
+
+        summary {
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-summary-text {
+            flex: 1;
+        }
+
+        .faq-icon {
+            flex-shrink: 0;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            border: 1px solid var(--yandex-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: #888;
+            margin-top: 4px;
+        }
+
+        details[open] .faq-icon {
+            background: var(--yandex-yellow);
+            color: #000;
+            border-color: var(--yandex-yellow);
+        }
+
+        .faq-content {
+            padding: 8px 0 2px 0;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .faq-content p {
+            margin: 4px 0 8px;
+        }
+
+        .faq-content ul {
+            margin: 4px 0 8px 18px;
+            padding: 0;
+        }
+
+        .faq-content li {
+            margin: 4px 0;
+        }
+
+        .faq-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: #f0f0f0;
+            font-size: 12px;
+            color: #555;
+        }
+
+        .faq-label-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--yandex-yellow);
+        }
+
+        .faq-note {
+            font-size: 13px;
+            color: #777;
+            border-left: 3px solid var(--yandex-yellow);
+            padding-left: 10px;
+            margin-top: 8px;
+        }
+
+        a {
+            color: var(--yandex-blue);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Сайдбар */
+
+        .sidebar-card {
+            background: #ffffff;
+            border-radius: 12px;
+            border: 1px solid var(--yandex-border);
+            padding: 16px 16px 14px;
+            font-size: 13px;
+        }
+
+        .sidebar-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .sidebar-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: var(--yandex-yellow);
+            font-size: 11px;
+            font-weight: 600;
+            margin-left: 6px;
+        }
+
+        .sidebar-list {
+            margin: 8px 0 4px 0;
+            padding-left: 18px;
+        }
+
+        .sidebar-list li {
+            margin: 4px 0;
+        }
+
+        .sidebar-note {
+            margin-top: 10px;
+            color: #777;
+        }
+
+        /* Нижний блок */
+
+        .bottom-note {
+            margin-top: 16px;
+            font-size: 12px;
+            color: #777;
+        }
+
+        .bottom-note strong {
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="header-inner">
+        <div class="logo">
+            <span class="logo-main">Яндекс</span>
+            <span class="logo-dot"></span>
+            <span class="logo-sub">Помощь</span>
+        </div>
+        <nav class="breadcrumbs">
+            <a href="#">Все статьи</a> · Группировка профилей
+        </nav>
+    </div>
+</header>
+
+<main class="page">
+    <h1 class="page-title">Группировка профилей в социальных сетях</h1>
+    <p class="page-subtitle">
+        Узнайте, как связать ваши страницы в разных соцсетях, чтобы Яндекс воспринимал их как единый профиль.
+    </p>
+
+    <div class="layout">
+        <!-- Основной FAQ-блок -->
+        <section class="card">
+            <div class="card-header">
+                <div class="card-badge">FAQ</div>
+                <div>
+                    <div class="card-title">Как это работает</div>
+                    <div class="card-description">
+                        Ответы на основные вопросы о группировке профилей.
+                    </div>
+                </div>
+            </div>
+
+            <ul class="faq-list">
+                <!-- Вопрос 1 -->
+                <li class="faq-item">
+                    <details open>
+                        <summary>
+                            <span class="faq-summary-text">Что такое группировка профилей?</span>
+                            <span class="faq-icon">?</span>
+                        </summary>
+                        <div class="faq-content">
+                            <p>
+                                <strong>Группировка профилей</strong> — это объединение ваших страниц в разных социальных сетях,
+                                чтобы Яндекс понимал, что все они принадлежат одному человеку.
+                            </p>
+                            <p>
+                                После группировки сервисы Яндекса могут корректнее использовать информацию о вас и ваших
+                                аккаунтах в поиске и других продуктах.
+                            </p>
+                        </div>
+                    </details>
+                </li>
+
+                <!-- Вопрос 2 -->
+                <li class="faq-item">
+                    <details>
+                        <summary>
+                            <span class="faq-summary-text">Когда профили объединяются автоматически?</span>
+                            <span class="faq-icon">+</span>
+                        </summary>
+                        <div class="faq-content">
+                            <p>Яндекс группирует профили, если выполняется хотя бы одно условие:</p>
+                            <ul>
+                                <li><strong>Профили взаимно ссылаются друг на друга.</strong><br>
+                                    Например, в описании страницы ВКонтакте есть ссылка на профиль в Моем Круге и наоборот.
+                                </li>
+                                <li><strong>Один профиль ссылается на другой с помощью подтверждённой ссылки.</strong><br>
+                                    Подтверждённой считается ссылка, для добавления которой нужно ввести пароль от соответствующей соцсети.
+                                </li>
+                            </ul>
+                            <p class="faq-note">
+                                Чем больше корректных ссылок между вашими профилями, тем легче Яндексу объединить их.
+                            </p>
+                        </div>
+                    </details>
+                </li>
+
+                <!-- Вопрос 3 -->
+                <li class="faq-item">
+                    <details>
+                        <summary>
+                            <span class="faq-summary-text">Как проще всего объединить профили через social.yandex.ru?</span>
+                            <span class="faq-icon">+</span>
+                        </summary>
+                        <div class="faq-content">
+                            <p>
+                                Самый быстрый и удобный способ — использовать сервис
+                                <a href="https://social.yandex.ru" target="_blank" rel="noopener noreferrer">social.yandex.ru</a>.
+                            </p>
+                            <ol>
+                                <li>Зайдите на <strong>social.yandex.ru</strong>.<br>
+                                    Если у вас нет Яндекс-аккаунта, вы можете войти как пользователь социальной сети.
+                                </li>
+                                <li>Добавьте свои профили и укажите связи между ними.</li>
+                                <li>Разрешите поисковой системе использовать информацию о связях между профилями.</li>
+                            </ol>
+                            <p class="faq-note">
+                                Проставлять взаимные ссылки в самих профилях соцсетей в этом случае не обязательно — достаточно настроек внутри сервиса.
+                            </p>
+                        </div>
+                    </details>
+                </li>
+
+                <!-- Вопрос 4 -->
+                <li class="faq-item">
+                    <details>
+                        <summary>
+                            <span class="faq-summary-text">Как добавить ссылки в разных социальных сетях вручную?</span>
+                            <span class="faq-icon">+</span>
+                        </summary>
+                        <div class="faq-content">
+                            <p>Вы можете указать ссылки на свои профили прямо в настройках соцсетей:</p>
+
+                            <p class="faq-label">
+                                <span class="faq-label-dot"></span>
+                                Мой Круг
+                            </p>
+                            <p>
+                                Добавьте ссылки в разделе <strong>«Я на других сайтах»</strong>.<br>
+                                Адрес: <a href="http://moikrug.ru/master/profile/sites/" target="_blank" rel="noopener noreferrer">
+                                http://moikrug.ru/master/profile/sites/</a><br>
+                                Удобно, если нужно добавить сразу несколько профилей.
+                            </p>
+
+                            <p class="faq-label">
+                                <span class="faq-label-dot"></span>
+                                ВКонтакте
+                            </p>
+                            <p>
+                                Укажите ссылки в разделах:
+                            </p>
+                            <ul>
+                                <li><strong>Контакты → Личный сайт</strong></li>
+                                <li><strong>Контакты → Интеграция с другими сервисами</strong></li>
+                            </ul>
+                            <p>
+                                Адрес настроек: <a href="http://vk.com/edit?act=contacts" target="_blank" rel="noopener noreferrer">
+                                http://vk.com/edit?act=contacts</a>
+                            </p>
+
+                            <p class="faq-label">
+                                <span class="faq-label-dot"></span>
+                                ya.ru
+                            </p>
+                            <p>
+                                Ссылки можно добавить в разделе <strong>«Дневники»</strong>.
+                            </p>
+
+                            <p class="faq-label">
+                                <span class="faq-label-dot"></span>
+                                LiveJournal
+                            </p>
+                            <p>
+                                Добавьте ссылки на другие соцсети в разделе <strong>«Способы связи (External services)»</strong>.
+                            </p>
+
+                            <p class="faq-label">
+                                <span class="faq-label-dot"></span>
+                                Одноклассники
+                            </p>
+                            <p>
+                                Профили из Одноклассников пока группируются с другими профилями
+                                <strong>только через Яндекс.Паспорт</strong>.<br>
+                                Перейдите по адресу:
+                                <a href="https://passport.yandex.ru/profile/social" target="_blank" rel="noopener noreferrer">
+                                    https://passport.yandex.ru/profile/social
+                                </a>
+                            </p>
+                        </div>
+                    </details>
+                </li>
+
+                <!-- Вопрос 5 -->
+                <li class="faq-item">
+                    <details>
+                        <summary>
+                            <span class="faq-summary-text">Когда изменения вступят в силу?</span>
+                            <span class="faq-icon">+</span>
+                        </summary>
+                        <div class="faq-content">
+                            <p>
+                                Все внесённые вами изменения учитываются <strong>при ближайшей индексации</strong>
+                                поисковой системой Яндекса.
+                            </p>
+                            <p>
+                                Обычно это происходит автоматически и не требует дополнительных действий с вашей стороны.
+                            </p>
+                        </div>
+                    </details>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Сайдбар -->
+<aside>
+    <div class="sidebar-card">
+        <div class="sidebar-title">
+            Быстрый старт
+            <span class="sidebar-pill">Рекомендуем</span>
+        </div>
+        <ul class="sidebar-list">
+            <li><a href="https://social.yandex.ru" target="_blank" rel="noopener noreferrer">Откройте social.yandex.ru</a></li>
+            <li>Авторизуйтесь через Яндекс или соцсеть</li>
+            <li>Добавьте все свои профили</li>
+            <li>Проверьте, что ссылки между ними указаны корректно</li>
+        </ul>
+        <p class="sidebar-note">
+            После этого остаётся только дождаться следующей индексации — и ваши профили будут сгруппированы.
+        </p>
+    </div>
+
+    <div class="sidebar-card" style="margin-top: 16px;">
+        <div class="sidebar-title">Нужна помощь?</div>
+        <a href="#support" 
+           style="
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                text-decoration: none;
+                padding: 8px 12px;
+                margin-top: 6px;
+                border-radius: 8px;
+                background: var(--yandex-yellow);
+                color: var(--yandex-black);
+                font-weight: 500;
+                font-size: 14px;
+            ">
+            📧 Написать в службу поддержки
+        </a>
+        <p class="sidebar-note" style="margin-top: 8px;">
+            Мы отвечаем на вопросы по профилям и связям между социальными сетями.
+        </p>
+    </div>
+
+    <div class="bottom-note">
+        <strong>Не получилось?</strong><br>
+        Проверьте, нет ли опечаток в ссылках и доступны ли профили без авторизации.
+    </div>
+</aside>
+
+    </div>
+
+</main>
+
+</body>
+</html>
